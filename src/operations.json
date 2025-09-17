@@ -1,0 +1,65 @@
+{
+    ":set-background-color-for-selected-cells": {
+        "__documentation": {
+            "summary": "Sets the background color of the selected table cells.",
+            "params": [
+                {
+                    "name": "color",
+                    "type": "string"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "type": "transform/setCellNodeIdsToSelectedCells",
+                "data": {
+                    "includeAdjacentCells": true
+                }
+            },
+            {
+                "type": "custom-mutation/setCellBackgroundColor",
+                "data": {
+                    "color": "{{color}}",
+                    "cellNodeIds": "{{cellNodeIds}}"
+                }
+            }
+        ]
+    },
+    ":set-borders-for-selected-cells": {
+        "__documentation": {
+            "summary": "Sets the border styles of the selected table cells.",
+            "params": [
+                {
+                    "name": [
+                        "borderStyle"
+                    ],
+                    "type": "string",
+                    "description": "The border style to apply to the selected cells. If not provided, the border style will not be changed. This or `borderWidth` must be provided."
+                },
+                {
+                    "name": [
+                        "borderWidth"
+                    ],
+                    "type": "string",
+                    "description": "The border width to apply to the selected cells. If not provided, the border width will not be changed. This or `borderStyle` must be provided."
+                }
+            ]
+        },
+        "steps": [
+            {
+                "type": "transform/setBordersByCellNodeIdToSelectedCells",
+                "data": {
+                    "includeAdjacentCells": true
+                }
+            },
+            {
+                "type": "custom-mutation/setCellBorders",
+                "data": {
+                    "borderStyle": "{{borderStyle}}",
+                    "borderWidth": "{{borderWidth}}",
+                    "bordersByCellNodeId": "{{bordersByCellNodeId}}"
+                }
+            }
+        ]
+    }
+}
